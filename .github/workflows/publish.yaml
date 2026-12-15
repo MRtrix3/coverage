@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     env:
-      GH_TOKEN: ${{ secrets.MRTRIX3_ACTIONS_READ }}
+      GH_TOKEN: ${{ secrets.MRTRIX3_COVERAGE_READ }}
     steps:
       - name: Locate latest coverage runs
         id: runs
@@ -21,7 +21,7 @@ jobs:
           echo "cpp=$(gh run list -R MRtrix3/mrtrix3 -w coverage_cpp.yml -s completed -L 1 --json databaseId -q '.[0].databaseId')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with: { name: cpp-coverage-report, path: site/cpp, repository: MRtrix3/mrtrix3,
-                run-id: "${{ steps.runs.outputs.cpp }}", github-token: "${{ secrets.MRTRIX3_ACTIONS_READ }}" }
+                run-id: "${{ steps.runs.outputs.cpp }}", github-token: "${{ secrets.MRTRIX3_COVERAGE_READ }}" }
       - name: Generate index
         run: python3 make_index.py site   # reads site/*/meta.json and summary.json; writes index.html
       - uses: actions/upload-pages-artifact@v3
